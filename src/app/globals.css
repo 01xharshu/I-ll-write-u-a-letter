@@ -1,0 +1,503 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import './editor.css';
+
+:root {
+  --font-playfair: 'Playfair Display', serif;
+  --font-caveat: 'Caveat', cursive;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-playfair);
+}
+
+.handwriting {
+    font-family: var(--font-caveat);
+}
+
+.bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('https://pbs.twimg.com/media/HJDpONqb0AAlhm7?format=jpg&name=large');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    filter: blur(2px) brightness(0.9);
+    transform: scale(1.02); 
+}
+
+.postcards-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0; /* Connected */
+    padding: 2rem;
+    box-sizing: border-box;
+    z-index: 40;
+}
+
+.folded-card-container {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    z-index: 10;
+    perspective: 1200px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 2px 10px rgba(0,0,0,0.1);
+    /* For hover-3d */
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+
+.postcard {
+    background-color: #f4efdf;
+    width: 100%;
+    aspect-ratio: 1.6 / 1;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    background-image: radial-gradient(#d4cdb3 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+#postcard-flap {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 1px solid rgba(0,0,0,0.15); /* Crease */
+    position: relative;
+}
+
+.postcard-front {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding: 0.5rem;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.postcard-back {
+    display: flex;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+.left-col {
+    width: 50%;
+    padding-right: 1.5rem;
+    border-right: 1px solid rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.right-col {
+    width: 50%;
+    padding-left: 1.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-text {
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    color: #3b4274;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    font-family: sans-serif;
+    font-weight: bold;
+}
+
+.writing {
+    color: #2c2c2c;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    transform: rotate(-2deg);
+}
+
+.title-writing {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.vertical-text {
+    position: absolute;
+    left: -1rem;
+    bottom: 1.5rem;
+    transform: rotate(-90deg);
+    transform-origin: left bottom;
+    font-size: 0.4rem;
+    color: rgba(0,0,0,0.5);
+    font-family: sans-serif;
+    white-space: nowrap;
+}
+
+.stamp-area {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 70px;
+    border: 1px dashed rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.stamp-image {
+    width: 100%;
+    height: 100%;
+    background-color: #e2dcd0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: #555;
+    border: 2px solid white;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.stamp-svg {
+    width: 100%;
+    height: 100%;
+    fill: #3b4274;
+}
+
+.postmark {
+    position: absolute;
+    top: 10px;
+    right: 40px;
+    width: 80px;
+    height: 80px;
+    border: 2px solid rgba(0,0,0,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-15deg);
+}
+
+.postmark::after {
+    content: "FRANCE\A 14 JUIL \A 2025";
+    white-space: pre-wrap;
+    text-align: center;
+    font-size: 0.5rem;
+    font-family: sans-serif;
+    color: rgba(0,0,0,0.6);
+    line-height: 1.2;
+}
+
+.postcard-title {
+    text-align: center;
+    color: #3b4274;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+    margin-bottom: 2rem;
+}
+
+.address-lines {
+    margin-top: auto;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.address-line {
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    width: 100%;
+    position: relative;
+}
+
+.address-text {
+    position: absolute;
+    bottom: 2px;
+    left: 5px;
+    font-size: 1.8rem;
+    color: #2c2c2c;
+    transform: rotate(-1deg);
+}
+
+.address-to {
+    font-family: var(--font-caveat);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.postcard-image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.postcard-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cancellation-lines {
+    position: absolute;
+    top: 20px;
+    right: 60px;
+    width: 120px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0.5;
+    transform: rotate(5deg);
+    pointer-events: none;
+}
+
+.cancellation-line {
+    width: 100%;
+    height: 2px;
+    background-color: #2c2c2c;
+    border-radius: 1px;
+}
+
+.cancellation-circle {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #2c2c2c;
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.hover-3d {
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+
+.card-front-face {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    cursor: pointer;
+}
+
+.letter-open .card-front-face {
+    pointer-events: none;
+}
+
+#long-letter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    background-color: #f4efdf;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    backface-visibility: hidden;
+    transform: rotateY(180deg);
+    cursor: pointer;
+}
+
+.letter-open #long-letter {
+    clip-path: inset(0 0 0 0);
+    pointer-events: auto;
+}
+
+.overlay {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+}
+.letter-open .overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter-header {
+    padding: 1rem 1.5rem 0.5rem;
+    border-bottom: 1px solid rgba(209, 213, 219, 0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.letter-header-text {
+    font-family: sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #3b4274;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.close-btn {
+    color: #3b4274;
+    transition: color 0.2s, background-color 0.2s;
+    padding: 0.25rem 0.75rem;
+    font-size: 1.875rem;
+    line-height: 1;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+.close-btn:hover {
+    color: #991b1b;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.letter-content {
+    padding: 2.5rem;
+    overflow-y: auto;
+    flex: 1;
+    font-size: 1.875rem;
+    color: #2c2c2c;
+    line-height: 1.625;
+    position: relative;
+    z-index: 10;
+    
+    /* Remove scrollbars */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.letter-content::-webkit-scrollbar {
+    display: none;
+}
+
+.greeting {
+    font-size: 3rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2rem;
+    color: #3b4274;
+}
+
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+.sign-off {
+    margin-top: 2.5rem;
+    text-align: right;
+    padding-bottom: 1rem;
+    border-top: 1px dashed #9ca3af;
+    padding-top: 2rem;
+}
+
+.with-love {
+    display: block;
+    font-size: 1.5rem;
+}
+
+.signature {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-top: 1rem;
+    display: inline-block;
+    transform: rotate(-2deg);
+    color: #3b4274;
+}
+
+.absolute-inset-0 {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    pointer-events: none;
+}
+
+.pointer-events-none {
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .folded-card-container {
+        width: 95%;
+    }
+    .postcard {
+        aspect-ratio: auto;
+        height: 40vh;
+    }
+    .writing {
+        font-size: 1.1rem;
+    }
+    .title-writing {
+        font-size: 1.6rem;
+    }
+    .address-text {
+        font-size: 1.3rem;
+    }
+    .postcards-container {
+        padding: 1rem;
+    }
+    .address-to {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .letter-header-text {
+        font-size: 0.6rem;
+    }
+    .letter-content {
+        padding: 1.5rem;
+        font-size: 1.5rem;
+    }
+    .greeting {
+        font-size: 2.25rem;
+    }
+    .sign-off {
+        margin-top: 1rem;
+    }
+    .with-love {
+        font-size: 1.25rem;
+    }
+    .signature {
+        font-size: 2.25rem;
+    }
+    .letter-header {
+        padding: 1rem;
+    }
+}

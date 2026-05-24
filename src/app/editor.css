@@ -1,0 +1,250 @@
+/* Editor Styles */
+
+.editor-layout {
+    width: 100vw;
+    height: 100vh;
+    background-color: #f2f2f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    overflow: hidden;
+}
+
+.editor-title {
+    font-size: 1.2rem;
+    color: #6a6a6a;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+/* Neumorphic Toolbar */
+.neumorphic-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.2rem;
+    border-radius: 50px;
+    background: #f2f2f4;
+    box-shadow: 
+        10px 10px 20px #cecece, 
+        -10px -10px 20px #ffffff;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+/* For the inner pill container if we want the exact look, but the shadow above gives the pill effect */
+
+.toolbar-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background: #eaeaea;
+    color: #666;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: inset 2px 2px 5px #d1d1d1, inset -2px -2px 5px #ffffff;
+    transition: all 0.2s ease;
+}
+.toolbar-dropdown:hover {
+    background: #e5e5e5;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background-color: #d1d1d1;
+    margin: 0 0.25rem;
+}
+
+.toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.toolbar-btn:hover {
+    background: #e6e6e6;
+    color: #333;
+}
+
+.italic-btn {
+    background: #eaeaea;
+    box-shadow: inset 2px 2px 5px #d1d1d1, inset -2px -2px 5px #ffffff;
+    color: #333;
+}
+
+.toolbar-tooltip {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f2f2f4;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #666;
+    white-space: nowrap;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.group\/italic:hover .toolbar-tooltip {
+    opacity: 1;
+}
+
+.toolbar-color-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 2px solid #f2f2f4;
+    box-shadow: 3px 3px 6px #d1d1d1, -3px -3px 6px #ffffff;
+    cursor: pointer;
+    margin: 0 0.5rem;
+}
+
+.toolbar-play-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #a6a6a6, #c5c5c5);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 4px 4px 8px #d1d1d1, -4px -4px 8px #ffffff;
+    transition: all 0.2s ease;
+}
+.toolbar-play-btn:hover {
+    background: linear-gradient(145deg, #999999, #b3b3b3);
+}
+
+/* The actual text editor area */
+.editor-content-area {
+    width: 100%;
+    max-width: 600px;
+    min-height: 400px;
+    padding: 1rem;
+    outline: none;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    resize: none;
+}
+.editor-content-area::placeholder {
+    color: #aaa;
+}
+
+.editor-front-fields {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.editor-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.editor-input-group label {
+    font-size: 0.85rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.editor-input {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    outline: none;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+}
+.editor-input::placeholder {
+    color: #bbb;
+}
+.editor-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Glassmorphism Action Buttons */
+.glass-button {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    color: #3b4274;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+    transform: translateY(-2px);
+}
+
+.glass-button:active {
+    transform: translateY(0);
+}
+
+.glass-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-modal {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
